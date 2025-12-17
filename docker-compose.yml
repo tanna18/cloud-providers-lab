@@ -1,0 +1,22 @@
+services:
+  localstack:
+    image: localstack/localstack:latest
+    container_name: localstack
+    ports:
+      - "4566:4566"
+      - "4571:4571"
+      - "4510-4559:4510-4559" 
+    environment:
+      - SERVICES=lambda,dynamodb,s3,apigateway,iam,logs,cloudwatch
+      - DEBUG=1
+      - DEFAULT_REGION=us-east-1
+      - API_GATEWAY_EXECUTE_API_MODE=edge
+      - EDGE_PORT=4566
+      - LAMBDA_EXECUTOR=local
+      - LAMBDA_REMOTE_DOCKER=false
+    volumes:
+      - .:/app
+      - "./localstack-data:/var/lib/localstack"
+      - "./init-aws.sh:/etc/localstack/init/ready.d/init-aws.sh:cached"
+      - "/var/run/docker.sock:/var/run/docker.sock"
+    working_dir: /app
